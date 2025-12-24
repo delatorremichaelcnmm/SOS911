@@ -63,6 +63,8 @@ Puedes probar estos endpoints utilizando herramientas como **Postman**, **Insomn
 | `POST` | `/usuarios/registro` | Registrar nuevo usuario | `{ "nombre": "...", "email": "...", "password": "..." }` |
 | `GET` | `/closeSection` | Cerrar sesión | N/A |
 
+**Credenciales de desarrollo:** En entornos de desarrollo (cuando `NODE_ENV !== 'production'`) puedes iniciar sesión con las credenciales temporales `demo@local.com` / `demo1234`. Estas credenciales están pensadas solo para pruebas locales y no deben usarse en producción.
+
 ### 🚨 Emergencias (Botón de Pánico)
 | Método | Endpoint | Descripción | Body / Params |
 | :--- | :--- | :--- | :--- |

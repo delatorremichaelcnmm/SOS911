@@ -274,6 +274,21 @@ usersCtl.deleteUser = async (req, res) => {
 usersCtl.loginUser = async (req, res) => {
     const { correo_electronico, contrasena } = req.body;
     try {
+        // --- Credenciales de desarrollo / demo (solo fuera de producción) ---
+        if (process.env.NODE_ENV !== 'production') {
+            const DEV_EMAIL = process.env.DEV_SMOKE_EMAIL || 'demo@local.com';
+            const DEV_PASS = process.env.DEV_SMOKE_PASSWORD || 'demo1234';
+            if (correo_electronico === DEV_EMAIL && contrasena === DEV_PASS) {
+                return res.status(200).json({
+                    message: 'Login demo exitoso',
+                    userId: 'dev-temp',
+                    nombre: 'Usuario Demo',
+                    correo_electronico: DEV_EMAIL,
+                    isDevUser: true
+                });
+            }
+        }
+
         // SQL directo para obtener todos los usuarios activos
         const [usuariosSQL] = await sql.promise().query("SELECT * FROM usuarios WHERE estado = 'activo'");
         

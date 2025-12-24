@@ -36,6 +36,8 @@ app.set('port', process.env.PORT || 3000); // Usar tu puerto 4000 como predeterm
 // 1. Configuración CORS mejorada (agregar headers CSRF)
 const allowedOrigins = [
   'http://localhost:3000',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
   'http://192.168.1.31:3000',
   'http://192.168.100.225:3000', // Admin Panel IP
   'http://192.168.1.31:1000',

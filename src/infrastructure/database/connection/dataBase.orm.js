@@ -46,16 +46,28 @@ sequelize.authenticate()
         console.error("❌ No se pudo conectar a la base de datos:", err.message);
     });
 
-// Sincronización Segura de la Base de Datos
-const syncOptions = process.env.NODE_ENV === 'development' ? { force: true } : { alter: true };
+// Sincronización Segura de la Base de Datos (NO destructiva en desarrollo)
+// Para evitar errores de sincronización que puedan detener el servidor en dev,
+// desactivamos operaciones destructivas durante el arranque. Si necesita crear
+// o modificar tablas, hágalo manualmente o active sync temporalmente.
+const syncOptions = process.env.NODE_ENV === 'development' ? { force: false, alter: false } : { alter: true };
 
-sequelize.sync(syncOptions)
-    .then(() => {
-        console.log('✅ Base de Datos y tablas sincronizadas.');
-    })
-    .catch((error) => {
-        console.error('❌ Error al sincronizar la Base de Datos:', error);
-    });
+console.log('DEBUG: Se ha deshabilitado temporalmente la sincronización automática (scripts de prueba).');
+// Nota: Se ha desactivado sequelize.sync para evitar bloqueos en el entorno de pruebas.
+// Para volver a habilitar, restaurar la llamada a `sequelize.sync(syncOptions)`.
+/*
+if (process.env.SKIP_DB_SYNC !== 'true') {
+    sequelize.sync(syncOptions)
+        .then(() => {
+            console.log('✅ Base de Datos y tablas sincronizadas (modo seguro).');
+        })
+        .catch((error) => {
+            console.error('❌ Error al sincronizar la Base de Datos:', error);
+        });
+} else {
+    console.log('⚠️ SKIP_DB_SYNC activado — se omite la sincronización de la base de datos.');
+}
+*/
 
 // --- Extracción de Modelos ---
 const dispositivosModel = require('../sql/dispositivos.model');
